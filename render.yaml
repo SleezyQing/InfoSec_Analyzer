@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: infosec-controls
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 4 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ACCESS_TOKEN_EXPIRES_HOURS
+        value: "1"
+      - key: JWT_REFRESH_TOKEN_EXPIRES_DAYS
+        value: "7"

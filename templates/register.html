@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="text-muted">Register to perform security control assessments</p>
+
+        <form id="registerForm" onsubmit="return handleRegister(event)">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required
+                       maxlength="255" autocomplete="email"
+                       placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required
+                       maxlength="80" minlength="3" autocomplete="username"
+                       placeholder="jdoe">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required
+                       minlength="12" autocomplete="new-password"
+                       placeholder="Min. 12 chars, upper, lower, digit, special">
+                <small class="form-hint">At least 12 characters with uppercase, lowercase, digit, and special character</small>
+            </div>
+            <div id="registerError" class="alert alert-error" style="display:none;"></div>
+            <div id="registerSuccess" class="alert alert-success" style="display:none;"></div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-alt">Already have an account? <a href="/login">Sign in</a>.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function handleRegister(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('registerError');
+    const successDiv = document.getElementById('registerSuccess');
+    errorDiv.style.display = 'none';
+    successDiv.style.display = 'none';
+
+    try {
+        const resp = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, username, password })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+            errorDiv.textContent = data.error || 'Registration failed';
+            errorDiv.style.display = 'block';
+            return false;
+        }
+        successDiv.textContent = 'Account created! Redirecting to login...';
+        successDiv.style.display = 'block';
+        setTimeout(() => { window.location.href = '/login'; }, 1500);
+    } catch (err) {
+        errorDiv.textContent = 'Connection error. Please try again.';
+        errorDiv.style.display = 'block';
+    }
+    return false;
+}
+</script>
+{% endblock %}

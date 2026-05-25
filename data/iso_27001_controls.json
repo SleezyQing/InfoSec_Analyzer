@@ -1,0 +1,858 @@
+{
+  "standard": "ISO/IEC 27001:2022",
+  "description": "Information Security Management System (ISMS) requirements and Annex A controls",
+  "clauses": [
+    {
+      "id": "4",
+      "title": "Context of the Organization",
+      "description": "Determine external and internal issues, interested parties, and scope of ISMS",
+      "requirements": [
+        "Determine external and internal issues relevant to information security",
+        "Identify interested parties and their requirements",
+        "Define the scope of the ISMS",
+        "Establish, implement, maintain and continually improve the ISMS"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Leadership",
+      "description": "Top management must demonstrate leadership and commitment",
+      "requirements": [
+        "Top management must demonstrate leadership and commitment",
+        "Establish information security policy",
+        "Assign roles and responsibilities for information security",
+        "Ensure policy is communicated within the organization"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Planning",
+      "description": "Planning for the ISMS including risk assessment and treatment",
+      "requirements": [
+        "Establish information security objectives",
+        "Plan to achieve information security objectives",
+        "Define and apply information security risk assessment process",
+        "Define and apply information security risk treatment process",
+        "Create Statement of Applicability (SoA)",
+        "Develop risk treatment plan"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Support",
+      "description": "Resources, competence, awareness, communication, and documented information",
+      "requirements": [
+        "Provide adequate resources for the ISMS",
+        "Ensure personnel competence",
+        "Establish information security awareness program",
+        "Define internal and external communication processes",
+        "Create and control documented information"
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Operation",
+      "description": "Operational planning, control, risk assessment, and treatment",
+      "requirements": [
+        "Plan, implement and control operational processes",
+        "Perform information security risk assessments at planned intervals",
+        "Implement risk treatment plan",
+        "Outsource processes and determine controls"
+      ]
+    },
+    {
+      "id": "9",
+      "title": "Performance Evaluation",
+      "description": "Monitoring, measurement, analysis, evaluation, audit, and management review",
+      "requirements": [
+        "Monitor, measure, analyze and evaluate ISMS performance",
+        "Conduct internal audits at planned intervals",
+        "Conduct management review of ISMS",
+        "Retain documented evidence of audit results"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Improvement",
+      "description": "Nonconformity, corrective action, and continual improvement",
+      "requirements": [
+        "React to nonconformities and take corrective action",
+        "Continually improve the suitability, adequacy and effectiveness of ISMS"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "A.5",
+      "name": "Organizational Controls",
+      "control_count": 37,
+      "controls": [
+        {
+          "id": "A.5.1",
+          "name": "Policies for information security",
+          "description": "Define and manage information security policies",
+          "category": "Governance",
+          "mapped_regulations": ["GDPR_Art_5", "GDPR_Art_24", "NIST_ID.AM"],
+          "implementation_guidance": "Create, approve, communicate, and review information security policies at defined intervals"
+        },
+        {
+          "id": "A.5.2",
+          "name": "Information security roles and responsibilities",
+          "description": "Define and assign information security roles and responsibilities",
+          "category": "Governance",
+          "mapped_regulations": ["GDPR_Art_24", "GDPR_Art_32"],
+          "implementation_guidance": "Assign security roles and responsibilities to personnel according to policy"
+        },
+        {
+          "id": "A.5.3",
+          "name": "Segregation of duties",
+          "description": "Segregate conflicting duties and areas of responsibility",
+          "category": "Governance",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Identify and segregate conflicting duties to reduce risk of fraud and error"
+        },
+        {
+          "id": "A.5.4",
+          "name": "Management responsibilities",
+          "description": "Management should require all personnel to apply information security",
+          "category": "Governance",
+          "mapped_regulations": ["GDPR_Art_24"],
+          "implementation_guidance": "Management must demonstrate commitment and require security compliance"
+        },
+        {
+          "id": "A.5.5",
+          "name": "Contact with authorities",
+          "description": "Maintain contacts with relevant authorities",
+          "category": "Governance",
+          "mapped_regulations": ["GDPR_Art_33", "GDPR_Art_55"],
+          "implementation_guidance": "Establish and maintain contacts with law enforcement and regulatory authorities"
+        },
+        {
+          "id": "A.5.6",
+          "name": "Contact with special interest groups",
+          "description": "Maintain contacts with special interest groups and security forums",
+          "category": "Governance",
+          "mapped_regulations": [],
+          "implementation_guidance": "Join security forums and groups for up-to-date security information"
+        },
+        {
+          "id": "A.5.7",
+          "name": "Threat intelligence",
+          "description": "Collect and analyze threat intelligence information",
+          "category": "Governance",
+          "mapped_regulations": ["NIST_DE.CM"],
+          "implementation_guidance": "Gather and analyze threat intelligence from relevant sources"
+        },
+        {
+          "id": "A.5.8",
+          "name": "Information security in project management",
+          "description": "Integrate information security into project management",
+          "category": "Governance",
+          "mapped_regulations": [],
+          "implementation_guidance": "Include security requirements in project management methodologies"
+        },
+        {
+          "id": "A.5.9",
+          "name": "Inventory of information and other associated assets",
+          "description": "Maintain an inventory of information assets",
+          "category": "Asset Management",
+          "mapped_regulations": ["GDPR_Art_30", "NIST_ID.AM"],
+          "implementation_guidance": "Create and maintain an inventory of all information assets with ownership"
+        },
+        {
+          "id": "A.5.10",
+          "name": "Acceptable use of information and other associated assets",
+          "description": "Define acceptable use rules for information assets",
+          "category": "Asset Management",
+          "mapped_regulations": [],
+          "implementation_guidance": "Document and enforce rules for acceptable use of information assets"
+        },
+        {
+          "id": "A.5.11",
+          "name": "Return of assets",
+          "description": "Ensure return of assets upon termination of employment or contract",
+          "category": "Asset Management",
+          "mapped_regulations": [],
+          "implementation_guidance": "Formal process for returning all organizational assets when employment ends"
+        },
+        {
+          "id": "A.5.12",
+          "name": "Classification of information",
+          "description": "Classify information according to its sensitivity and criticality",
+          "category": "Asset Management",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_ID.AM"],
+          "implementation_guidance": "Define and apply classification scheme based on confidentiality, integrity and availability"
+        },
+        {
+          "id": "A.5.13",
+          "name": "Labelling of information",
+          "description": "Label information according to classification scheme",
+          "category": "Asset Management",
+          "mapped_regulations": [],
+          "implementation_guidance": "Apply appropriate labels to information based on classification"
+        },
+        {
+          "id": "A.5.14",
+          "name": "Information transfer",
+          "description": "Establish policies and procedures for information transfer",
+          "category": "Communications Security",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.DS"],
+          "implementation_guidance": "Define secure information transfer procedures within and outside organization"
+        },
+        {
+          "id": "A.5.15",
+          "name": "Access control",
+          "description": "Establish rules and rights for access to information assets",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Implement access control policy based on business and security requirements"
+        },
+        {
+          "id": "A.5.16",
+          "name": "Identity management",
+          "description": "Manage the identity of users throughout their lifecycle",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Full lifecycle management of user identities from creation to deletion"
+        },
+        {
+          "id": "A.5.17",
+          "name": "Authentication information",
+          "description": "Manage authentication information securely",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Define and enforce rules for password complexity, MFA, and credential management"
+        },
+        {
+          "id": "A.5.18",
+          "name": "Access rights",
+          "description": "Review and adjust access rights periodically",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Regularly review user access rights and revoke when no longer needed"
+        },
+        {
+          "id": "A.5.19",
+          "name": "Information security in supplier relationships",
+          "description": "Protect organizational assets accessible by suppliers",
+          "category": "Supplier Relationships",
+          "mapped_regulations": ["GDPR_Art_28", "GDPR_Art_32"],
+          "implementation_guidance": "Define security requirements for supplier agreements and monitor compliance"
+        },
+        {
+          "id": "A.5.20",
+          "name": "Addressing information security within supplier agreements",
+          "description": "Include security requirements in supplier agreements",
+          "category": "Supplier Relationships",
+          "mapped_regulations": ["GDPR_Art_28"],
+          "implementation_guidance": "Supplier contracts must include information security obligations"
+        },
+        {
+          "id": "A.5.21",
+          "name": "Managing information security in the ICT supply chain",
+          "description": "Manage security risks in the ICT supply chain",
+          "category": "Supplier Relationships",
+          "mapped_regulations": ["NIST_ID.SC"],
+          "implementation_guidance": "Identify and manage supply chain security risks including third-party services"
+        },
+        {
+          "id": "A.5.22",
+          "name": "Monitoring, review and change management of supplier services",
+          "description": "Monitor and review supplier service delivery",
+          "category": "Supplier Relationships",
+          "mapped_regulations": ["GDPR_Art_28"],
+          "implementation_guidance": "Regularly monitor, review and audit supplier service delivery"
+        },
+        {
+          "id": "A.5.23",
+          "name": "Information security for use of cloud services",
+          "description": "Establish policies for cloud service usage",
+          "category": "Supplier Relationships",
+          "mapped_regulations": ["GDPR_Art_28", "GDPR_Art_32"],
+          "implementation_guidance": "Define cloud service security policy including data protection requirements"
+        },
+        {
+          "id": "A.5.24",
+          "name": "Information security incident management planning and preparation",
+          "description": "Plan and prepare for information security incidents",
+          "category": "Incident Management",
+          "mapped_regulations": ["GDPR_Art_33", "NIST_RS.RP"],
+          "implementation_guidance": "Develop incident response plan and establish incident management capabilities"
+        },
+        {
+          "id": "A.5.25",
+          "name": "Assessment and decision on information security events",
+          "description": "Assess information security events and decide on escalation",
+          "category": "Incident Management",
+          "mapped_regulations": ["GDPR_Art_33"],
+          "implementation_guidance": "Define criteria for assessing and escalating security events"
+        },
+        {
+          "id": "A.5.26",
+          "name": "Response to information security incidents",
+          "description": "Respond to information security incidents",
+          "category": "Incident Management",
+          "mapped_regulations": ["GDPR_Art_33", "NIST_RS.CO"],
+          "implementation_guidance": "Implement structured incident response procedures"
+        },
+        {
+          "id": "A.5.27",
+          "name": "Learning from information security incidents",
+          "description": "Learn from incidents and improve controls",
+          "category": "Incident Management",
+          "mapped_regulations": ["NIST_RS.IM"],
+          "implementation_guidance": "Document lessons learned and implement improvements from incidents"
+        },
+        {
+          "id": "A.5.28",
+          "name": "Collection of evidence",
+          "description": "Collect and preserve evidence of security incidents",
+          "category": "Incident Management",
+          "mapped_regulations": [],
+          "implementation_guidance": "Define procedures for evidence collection and preservation for legal purposes"
+        },
+        {
+          "id": "A.5.29",
+          "name": "Information security during disruption",
+          "description": "Maintain information security during business disruptions",
+          "category": "Business Continuity",
+          "mapped_regulations": ["NIST_PR.BE"],
+          "implementation_guidance": "Integrate information security into business continuity management"
+        },
+        {
+          "id": "A.5.30",
+          "name": "ICT readiness for business continuity",
+          "description": "Ensure ICT readiness for business continuity",
+          "category": "Business Continuity",
+          "mapped_regulations": [],
+          "implementation_guidance": "Plan, implement and test ICT readiness to support business continuity"
+        },
+        {
+          "id": "A.5.31",
+          "name": "Legal, statutory, regulatory and contractual requirements",
+          "description": "Identify and comply with legal and regulatory requirements",
+          "category": "Compliance",
+          "mapped_regulations": ["GDPR_Art_5", "GDPR_Art_6", "GDPR_Art_32"],
+          "implementation_guidance": "Identify all applicable legal, regulatory and contractual requirements"
+        },
+        {
+          "id": "A.5.32",
+          "name": "Intellectual property rights",
+          "description": "Protect intellectual property rights",
+          "category": "Compliance",
+          "mapped_regulations": [],
+          "implementation_guidance": "Implement procedures to protect intellectual property and comply with licensing"
+        },
+        {
+          "id": "A.5.33",
+          "name": "Protection of records",
+          "description": "Protect records from loss, destruction, and falsification",
+          "category": "Compliance",
+          "mapped_regulations": ["GDPR_Art_5", "GDPR_Art_30", "GDPR_Art_32"],
+          "implementation_guidance": "Implement controls to protect records in accordance with legal requirements"
+        },
+        {
+          "id": "A.5.34",
+          "name": "Privacy and protection of personally identifiable information",
+          "description": "Protect PII as required by relevant legislation",
+          "category": "Compliance",
+          "mapped_regulations": ["GDPR_Art_5", "GDPR_Art_6", "GDPR_Art_32", "GDPR_Art_33"],
+          "implementation_guidance": "Implement privacy controls meeting data protection regulation requirements"
+        },
+        {
+          "id": "A.5.35",
+          "name": "Independent review of information security",
+          "description": "Review approach to information security independently",
+          "category": "Governance",
+          "mapped_regulations": ["NIST_ID.RA"],
+          "implementation_guidance": "Conduct independent reviews of the information security approach at planned intervals"
+        },
+        {
+          "id": "A.5.36",
+          "name": "Compliance with policies, rules and standards for information security",
+          "description": "Ensure compliance with security policies and standards",
+          "category": "Compliance",
+          "mapped_regulations": [],
+          "implementation_guidance": "Regularly review compliance with information security policies and standards"
+        },
+        {
+          "id": "A.5.37",
+          "name": "Documented operating procedures",
+          "description": "Document and maintain operating procedures",
+          "category": "Governance",
+          "mapped_regulations": [],
+          "implementation_guidance": "Create and maintain documented operating procedures for information security"
+        }
+      ]
+    },
+    {
+      "id": "A.6",
+      "name": "People Controls",
+      "control_count": 8,
+      "controls": [
+        {
+          "id": "A.6.1",
+          "name": "Screening",
+          "description": "Screen personnel prior to employment and ongoing",
+          "category": "HR Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Conduct background verification checks on all personnel per legal requirements"
+        },
+        {
+          "id": "A.6.2",
+          "name": "Terms and conditions of employment",
+          "description": "Include security responsibilities in employment terms",
+          "category": "HR Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Include information security roles and responsibilities in employment contracts"
+        },
+        {
+          "id": "A.6.3",
+          "name": "Information security awareness, education and training",
+          "description": "Raise awareness and provide security training",
+          "category": "HR Security",
+          "mapped_regulations": ["GDPR_Art_39", "NIST_PR.AT"],
+          "implementation_guidance": "Regular security awareness training tailored to audience needs"
+        },
+        {
+          "id": "A.6.4",
+          "name": "Disciplinary process",
+          "description": "Establish disciplinary process for security violations",
+          "category": "HR Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Formal disciplinary process for personnel who commit security violations"
+        },
+        {
+          "id": "A.6.5",
+          "name": "Responsibilities after termination or change of employment",
+          "description": "Define security responsibilities after employment changes",
+          "category": "HR Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Communicate and enforce security responsibilities after termination or role change"
+        },
+        {
+          "id": "A.6.6",
+          "name": "Confidentiality or non-disclosure agreements",
+          "description": "Use confidentiality agreements",
+          "category": "HR Security",
+          "mapped_regulations": ["GDPR_Art_28"],
+          "implementation_guidance": "Require signed NDAs from personnel and third parties with access to information"
+        },
+        {
+          "id": "A.6.7",
+          "name": "Remote working",
+          "description": "Establish security for remote working",
+          "category": "HR Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Define and implement security measures for remote work environments"
+        },
+        {
+          "id": "A.6.8",
+          "name": "Information security event reporting",
+          "description": "Report observed security events promptly",
+          "category": "HR Security",
+          "mapped_regulations": ["GDPR_Art_33"],
+          "implementation_guidance": "Mechanisms for personnel to report security events and weaknesses promptly"
+        }
+      ]
+    },
+    {
+      "id": "A.7",
+      "name": "Physical Controls",
+      "control_count": 14,
+      "controls": [
+        {
+          "id": "A.7.1",
+          "name": "Physical security perimeters",
+          "description": "Define and use physical security perimeters",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Define security perimeters using walls, locked doors, and access barriers"
+        },
+        {
+          "id": "A.7.2",
+          "name": "Physical entry controls",
+          "description": "Secure areas with appropriate entry controls",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Implement access control systems for secure areas (card readers, biometrics)"
+        },
+        {
+          "id": "A.7.3",
+          "name": "Securing offices, rooms and facilities",
+          "description": "Secure physical offices and facilities",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Apply physical security measures to offices and facilities"
+        },
+        {
+          "id": "A.7.4",
+          "name": "Physical security monitoring",
+          "description": "Monitor physical premises for intrusion",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Use surveillance systems and alarm systems for continuous monitoring"
+        },
+        {
+          "id": "A.7.5",
+          "name": "Protecting against physical and environmental threats",
+          "description": "Protect against physical and environmental threats",
+          "category": "Physical Security",
+          "mapped_regulations": ["NIST_PR.BE"],
+          "implementation_guidance": "Implement protections against fire, flood, earthquake and other threats"
+        },
+        {
+          "id": "A.7.6",
+          "name": "Working in secure areas",
+          "description": "Define procedures for working in secure areas",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Procedures and rules for working within secure areas"
+        },
+        {
+          "id": "A.7.7",
+          "name": "Clear desk and clear screen",
+          "description": "Implement clear desk and clear screen policy",
+          "category": "Physical Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Policy requiring papers and media to be secured and screens locked when unattended"
+        },
+        {
+          "id": "A.7.8",
+          "name": "Equipment siting and protection",
+          "description": "Sit and protect equipment properly",
+          "category": "Equipment Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Position equipment to reduce environmental risks and unauthorized access"
+        },
+        {
+          "id": "A.7.9",
+          "name": "Security of assets off-premises",
+          "description": "Protect assets when off-premises",
+          "category": "Equipment Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Apply security measures to organizational assets taken off-premises"
+        },
+        {
+          "id": "A.7.10",
+          "name": "Storage media",
+          "description": "Manage storage media through lifecycle",
+          "category": "Equipment Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Manage storage media from acquisition through secure disposal"
+        },
+        {
+          "id": "A.7.11",
+          "name": "Supporting utilities",
+          "description": "Protect supporting utilities from failure",
+          "category": "Equipment Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Ensure supporting utilities (power, HVAC, telecom) are protected"
+        },
+        {
+          "id": "A.7.12",
+          "name": "Cabling security",
+          "description": "Protect cabling from interception or damage",
+          "category": "Equipment Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Protect power and data cabling from interception and damage"
+        },
+        {
+          "id": "A.7.13",
+          "name": "Equipment maintenance",
+          "description": "Maintain equipment properly",
+          "category": "Equipment Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Schedule and document regular equipment maintenance"
+        },
+        {
+          "id": "A.7.14",
+          "name": "Secure disposal or re-use of equipment",
+          "description": "Securely dispose or re-use equipment",
+          "category": "Equipment Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Verify all data has been securely erased before disposal or re-use"
+        }
+      ]
+    },
+    {
+      "id": "A.8",
+      "name": "Technological Controls",
+      "control_count": 34,
+      "controls": [
+        {
+          "id": "A.8.1",
+          "name": "User endpoint devices",
+          "description": "Secure user endpoint devices",
+          "category": "Endpoint Security",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.PT"],
+          "implementation_guidance": "Configure and manage endpoint devices with appropriate security controls"
+        },
+        {
+          "id": "A.8.2",
+          "name": "Privileged access rights",
+          "description": "Control and manage privileged access",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Restrict and monitor privileged access rights with just-in-time access"
+        },
+        {
+          "id": "A.8.3",
+          "name": "Information access restriction",
+          "description": "Restrict access to information",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Implement need-to-know based access restrictions"
+        },
+        {
+          "id": "A.8.4",
+          "name": "Access to source code",
+          "description": "Control access to source code",
+          "category": "Access Control",
+          "mapped_regulations": [],
+          "implementation_guidance": "Restrict and monitor access to source code repositories"
+        },
+        {
+          "id": "A.8.5",
+          "name": "Secure authentication",
+          "description": "Implement secure authentication methods",
+          "category": "Access Control",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Use MFA, strong password policies, and secure authentication protocols"
+        },
+        {
+          "id": "A.8.6",
+          "name": "Capacity management",
+          "description": "Monitor and manage resource capacity",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Monitor capacity of systems and plan for future capacity needs"
+        },
+        {
+          "id": "A.8.7",
+          "name": "Protection against malware",
+          "description": "Implement malware protection",
+          "category": "Endpoint Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Deploy anti-malware solutions and keep signatures updated"
+        },
+        {
+          "id": "A.8.8",
+          "name": "Management of technical vulnerabilities",
+          "description": "Manage technical vulnerabilities",
+          "category": "Operations Security",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_ID.RA"],
+          "implementation_guidance": "Regular vulnerability scanning and patch management program"
+        },
+        {
+          "id": "A.8.9",
+          "name": "Configuration management",
+          "description": "Establish configuration management",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Baseline configurations, change control and configuration monitoring"
+        },
+        {
+          "id": "A.8.10",
+          "name": "Information deletion",
+          "description": "Delete information when no longer needed",
+          "category": "Data Security",
+          "mapped_regulations": ["GDPR_Art_5", "GDPR_Art_17"],
+          "implementation_guidance": "Implement data retention schedules and secure deletion processes"
+        },
+        {
+          "id": "A.8.11",
+          "name": "Data masking",
+          "description": "Mask data based on policy requirements",
+          "category": "Data Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Use data masking techniques to protect sensitive information in non-production"
+        },
+        {
+          "id": "A.8.12",
+          "name": "Data leakage prevention",
+          "description": "Prevent data leakage from systems",
+          "category": "Data Security",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.DS"],
+          "implementation_guidance": "Implement DLP controls to monitor and prevent unauthorized data exfiltration"
+        },
+        {
+          "id": "A.8.13",
+          "name": "Information backup",
+          "description": "Perform regular information backups",
+          "category": "Operations Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Regular backups with testing of restoration procedures"
+        },
+        {
+          "id": "A.8.14",
+          "name": "Redundancy of information processing facilities",
+          "description": "Implement redundancy for information processing facilities",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Redundant systems to ensure availability requirements are met"
+        },
+        {
+          "id": "A.8.15",
+          "name": "Logging",
+          "description": "Generate and maintain event logs",
+          "category": "Monitoring",
+          "mapped_regulations": ["GDPR_Art_30", "GDPR_Art_32", "NIST_DE.CM"],
+          "implementation_guidance": "Log user activities, exceptions, and security events with time synchronization"
+        },
+        {
+          "id": "A.8.16",
+          "name": "Monitoring activities",
+          "description": "Monitor systems and networks",
+          "category": "Monitoring",
+          "mapped_regulations": ["NIST_DE.CM"],
+          "implementation_guidance": "Continuous monitoring of networks, systems, and applications for anomalies"
+        },
+        {
+          "id": "A.8.17",
+          "name": "Clock synchronization",
+          "description": "Synchronize clocks across systems",
+          "category": "Monitoring",
+          "mapped_regulations": [],
+          "implementation_guidance": "Synchronize system clocks to a single reference time source"
+        },
+        {
+          "id": "A.8.18",
+          "name": "Use of privileged utility programs",
+          "description": "Control use of privileged utility programs",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Restrict and monitor the use of privileged utilities"
+        },
+        {
+          "id": "A.8.19",
+          "name": "Installation of software on operational systems",
+          "description": "Control software installation on operational systems",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Change control procedures for software installation and updates"
+        },
+        {
+          "id": "A.8.20",
+          "name": "Networks security",
+          "description": "Secure and manage networks",
+          "category": "Network Security",
+          "mapped_regulations": ["GDPR_Art_32", "NIST_PR.AC"],
+          "implementation_guidance": "Segment networks, use firewalls, and monitor network traffic"
+        },
+        {
+          "id": "A.8.21",
+          "name": "Security of network services",
+          "description": "Define security for network services",
+          "category": "Network Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Identify and implement security mechanisms for all network services"
+        },
+        {
+          "id": "A.8.22",
+          "name": "Separation of networks",
+          "description": "Separate networks based on security needs",
+          "category": "Network Security",
+          "mapped_regulations": ["NIST_PR.AC"],
+          "implementation_guidance": "Segment networks for different security zones (DMZ, internal, guest)"
+        },
+        {
+          "id": "A.8.23",
+          "name": "Web filtering",
+          "description": "Implement web filtering",
+          "category": "Network Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Block access to malicious or inappropriate websites"
+        },
+        {
+          "id": "A.8.24",
+          "name": "Use of cryptography",
+          "description": "Define and use cryptographic controls",
+          "category": "Cryptography",
+          "mapped_regulations": ["GDPR_Art_32", "GDPR_Art_34"],
+          "implementation_guidance": "Encrypt sensitive data at rest and in transit using approved algorithms"
+        },
+        {
+          "id": "A.8.25",
+          "name": "Secure development life cycle",
+          "description": "Apply security throughout the development lifecycle",
+          "category": "Application Security",
+          "mapped_regulations": ["NIST_PR.DS"],
+          "implementation_guidance": "Integrate security into all phases of the software development lifecycle"
+        },
+        {
+          "id": "A.8.26",
+          "name": "Application security requirements",
+          "description": "Define security requirements for applications",
+          "category": "Application Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Identify and document security requirements during application design"
+        },
+        {
+          "id": "A.8.27",
+          "name": "Secure system architecture and engineering principles",
+          "description": "Apply secure system architecture principles",
+          "category": "Application Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Apply defense-in-depth, least privilege and secure-by-design principles"
+        },
+        {
+          "id": "A.8.28",
+          "name": "Secure coding",
+          "description": "Implement secure coding practices",
+          "category": "Application Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Use secure coding standards and conduct code reviews"
+        },
+        {
+          "id": "A.8.29",
+          "name": "Security testing in development and acceptance",
+          "description": "Test security during development and acceptance",
+          "category": "Application Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Conduct SAST, DAST and penetration testing before release"
+        },
+        {
+          "id": "A.8.30",
+          "name": "Outsourced development",
+          "description": "Manage security in outsourced development",
+          "category": "Application Security",
+          "mapped_regulations": ["GDPR_Art_28"],
+          "implementation_guidance": "Monitor and review outsourced development for security compliance"
+        },
+        {
+          "id": "A.8.31",
+          "name": "Separation of development, test and production environments",
+          "description": "Separate development, test and production environments",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Maintain separation between development, testing and production environments"
+        },
+        {
+          "id": "A.8.32",
+          "name": "Change management",
+          "description": "Control and manage system changes",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Formal change management process for all system changes"
+        },
+        {
+          "id": "A.8.33",
+          "name": "Test information",
+          "description": "Protect test information",
+          "category": "Operations Security",
+          "mapped_regulations": ["GDPR_Art_32"],
+          "implementation_guidance": "Use de-personalized data for testing; protect operational data used in tests"
+        },
+        {
+          "id": "A.8.34",
+          "name": "Protection of information systems during audit testing",
+          "description": "Protect systems during audit tests",
+          "category": "Operations Security",
+          "mapped_regulations": [],
+          "implementation_guidance": "Plan and supervise audit tests to minimize operational disruption"
+        }
+      ]
+    }
+  ]
+}

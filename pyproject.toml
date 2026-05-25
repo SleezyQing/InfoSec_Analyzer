@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "infosec-analyzer"
+version = "1.0.0"
+description = "ISO 27001 gap analysis and regulatory compliance tool"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "InfoSec Analyzer Team"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Flask",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Compliance",
+]
+
+dependencies = [
+    "Flask>=3.0",
+    "Flask-SQLAlchemy>=3.1",
+    "Flask-Talisman>=1.1",
+    "Flask-Limiter>=3.9",
+    "Flask-CORS>=5.0",
+    "PyJWT>=2.10",
+    "bcrypt>=4.2",
+    "bleach>=6.2",
+    "python-dotenv>=1.0",
+    "gunicorn>=23.0",
+    "prometheus-flask-exporter>=0.23",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/infosec-analyzer"
+Documentation = "https://github.com/your-org/infosec-analyzer#readme"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "venv/*",
+    "tests/*",
+    "instance/*",
+    "migrations/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.bandit]
+exclude_dirs = ["venv", "tests", "migrations", ".git"]
+skips = ["B101", "B311", "B404", "B603", "B607"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.black]
+line_length = 100
+target_version = ["py311", "py312", "py313"]

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Gap Analysis Report{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Gap Analysis Report</h1>
+    <p>Detailed comparison of your controls against ISO 27001:2022 and legal regulations</p>
+</div>
+
+<div id="noDataMessage" class="alert alert-info">
+    No report data available. <a href="/assessment">Run an assessment</a> to generate a report.
+</div>
+
+<div id="reportContent" style="display:none;">
+    <div class="report-actions">
+        <button onclick="window.print()" class="btn btn-primary">Print Report</button>
+        <button onclick="exportReport()" class="btn btn-secondary">Export JSON</button>
+    </div>
+
+    <section class="report-section">
+        <h2>Executive Summary</h2>
+        <div class="score-summary" id="execSummary"></div>
+    </section>
+
+    <section class="report-section">
+        <h2>ISO 27001 Gap Analysis</h2>
+        <div class="filter-bar">
+            <input type="text" id="gapSearch" placeholder="Search gaps..." onkeyup="filterGaps()">
+            <select id="domainFilter" onchange="filterGaps()">
+                <option value="all">All Domains</option>
+            </select>
+        </div>
+        <div id="gapsList" class="gaps-list"></div>
+    </section>
+
+    <section class="report-section">
+        <h2>Domain Compliance Breakdown</h2>
+        <div id="domainBreakdown" class="domain-breakdown"></div>
+    </section>
+
+    <section class="report-section">
+        <h2>Regulatory Compliance Check</h2>
+        <div id="regulatoryBreakdown"></div>
+    </section>
+
+    <section class="report-section">
+        <h2>Recommendations</h2>
+        <div id="recommendations"></div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const lastReport = getLastReport();
+    if (lastReport) {
+        renderReport(lastReport);
+    }
+});
+</script>
+{% endblock %}

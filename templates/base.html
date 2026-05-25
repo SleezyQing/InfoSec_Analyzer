@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}InfoSec Controls Analyzer{% endblock %}</title>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-icon">&#x1F6E1;</span>
+                <span class="brand-text">InfoSec Analyzer</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/assessment">Assessment</a></li>
+                <li><a href="/report">Report</a></li>
+                <li id="navAdmin" style="display:none;"><a href="/admin">Admin</a></li>
+            </ul>
+            <div class="nav-auth" id="navAuth">
+                <a href="/login" class="btn btn-sm" id="loginBtn">Login</a>
+                <a href="/register" class="btn btn-primary btn-sm" id="registerBtn">Register</a>
+                <span id="userInfo" style="display:none;">
+                    <span id="userDisplay" style="margin-right:8px;font-weight:600;"></span>
+                    <button onclick="logout()" class="btn btn-sm" style="border:1px solid var(--gray-300);">Logout</button>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>ISO 27001 Compliance Analyzer &bull; Information Security Controls Assessment Tool</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

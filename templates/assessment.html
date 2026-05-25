@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Security Controls Assessment{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Self-Assessment</h1>
+    <p>Rate each ISO 27001 control as <strong>Implemented</strong>, <strong>Partially Implemented</strong>, or <strong>Not Implemented</strong>.</p>
+</div>
+
+<div class="assessment-progress">
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+    </div>
+    <span id="progressText">0 / 93 controls assessed</span>
+</div>
+
+<form id="assessmentForm">
+    {% for domain in domains %}
+    <div class="domain-section">
+        <div class="domain-header" onclick="toggleDomain(this)">
+            <h2>{{ domain.id }}: {{ domain.name }}</h2>
+            <span class="domain-count">{{ domain.control_count }} controls</span>
+            <span class="domain-toggle">&#x25BC;</span>
+        </div>
+        <div class="domain-controls">
+            {% for control in domain.controls %}
+            <div class="control-item" data-control-id="{{ control.id }}">
+                <div class="control-info">
+                    <h4>{{ control.id }} - {{ control.name }}</h4>
+                    <p class="control-desc">{{ control.description }}</p>
+                    <p class="control-guidance"><strong>Guidance:</strong> {{ control.implementation_guidance }}</p>
+                    {% if control.mapped_regulations %}
+                    <div class="control-regs">
+                        <small>Mapped to:
+                        {% for reg in control.mapped_regulations %}
+                        <span class="reg-badge">{{ reg }}</span>
+                        {% endfor %}
+                        </small>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="control-status">
+                    <label class="status-option implemented">
+                        <input type="radio" name="status_{{ control.id }}" value="implemented">
+                        <span>Implemented</span>
+                    </label>
+                    <label class="status-option partial">
+                        <input type="radio" name="status_{{ control.id }}" value="partial">
+                        <span>Partial</span>
+                    </label>
+                    <label class="status-option missing">
+                        <input type="radio" name="status_{{ control.id }}" value="not_implemented" checked>
+                        <span>Not Implemented</span>
+                    </label>
+                </div>
+                <div class="control-evidence">
+                    <input type="text" name="evidence_{{ control.id }}" placeholder="Evidence / reference (optional)" class="evidence-input">
+                    <textarea name="notes_{{ control.id }}" placeholder="Notes (optional)" rows="2" class="notes-input"></textarea>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-lg">Analyze Compliance</button>
+        <button type="reset" class="btn btn-secondary">Reset All</button>
+    </div>
+</form>
+
+<div id="loadingOverlay" class="overlay" style="display:none;">
+    <div class="overlay-content">
+        <div class="spinner"></div>
+        <h3>Analyzing your controls...</h3>
+        <p>Comparing against ISO 27001:2022, GDPR, NIST CSF, and PCI DSS</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initAssessment();
+});
+</script>
+{% endblock %}

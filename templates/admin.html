@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>Admin Panel</h1>
+    <p class="text-muted">User management and audit log viewer</p>
+</div>
+
+<div id="adminNoAccess" class="alert alert-error" style="display:none;">
+    You do not have admin access.
+</div>
+
+<div id="adminContent" style="display:none;">
+    <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchTab('users')">Users</button>
+        <button class="tab-btn" onclick="switchTab('audit')">Audit Logs</button>
+    </div>
+
+    <div id="tabUsers" class="tab-content active">
+        <h2>Users</h2>
+        <div id="usersList"></div>
+    </div>
+
+    <div id="tabAudit" class="tab-content">
+        <h2>Audit Logs</h2>
+        <div class="filter-bar">
+            <select id="auditActionFilter" onchange="loadAuditLogs()">
+                <option value="">All Actions</option>
+                <option value="LOGIN_SUCCESS">Login Success</option>
+                <option value="LOGIN_FAILED">Login Failed</option>
+                <option value="ASSESSMENT_CREATED">Assessment Created</option>
+                <option value="USER_REGISTER">User Registration</option>
+                <option value="USER_UPDATED">User Updated</option>
+            </select>
+            <select id="auditSeverityFilter" onchange="loadAuditLogs()">
+                <option value="">All Severities</option>
+                <option value="info">Info</option>
+                <option value="warning">Warning</option>
+                <option value="error">Error</option>
+            </select>
+        </div>
+        <div id="auditLogsList"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async function() {
+    const user = getCurrentUser();
+    if (!user || user.role !== 'admin') {
+        document.getElementById('adminNoAccess').style.display = 'block';
+        return;
+    }
+    document.getElementById('adminContent').style.display = 'block';
+    loadUsers();
+    loadAuditLogs();
+});
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+    event.target.classList.add('active');
+}
+
+async function loadUsers() {
+    try {
+        const resp = await authFetch('/api/admin/users');
+        const data = await resp.json();
+        let html = '<table class="admin-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Active</th><th>Created</th></tr></thead><tbody>';
+        data.users.forEach(u => {
+            html += `<tr>
+                <td>${u.id}</td>
+                <td>${esc(u.username)}</td>
+                <td>${esc(u.email)}</td>
+                <td>${esc(u.role)}</td>
+                <td>${u.is_active ? '&#x2705;' : '&#x274C;'}</td>
+                <td>${u.created_at ? new Date(u.created_at).toLocaleDateString() : '-'}</td>
+            </tr>`;
+        });
+        html += '</tbody></table>';
+        document.getElementById('usersList').innerHTML = html;
+    } catch (e) {
+        document.getElementById('usersList').innerHTML = '<p class="text-muted">Failed to load users.</p>';
+    }
+}
+
+async function loadAuditLogs() {
+    const action = document.getElementById('auditActionFilter').value;
+    const severity = document.getElementById('auditSeverityFilter').value;
+    const params = new URLSearchParams();
+    if (action) params.set('action', action);
+    if (severity) params.set('severity', severity);
+
+    try {
+        const resp = await authFetch('/api/admin/audit-logs?' + params.toString());
+        const data = await resp.json();
+        if (!resp.ok) {
+            document.getElementById('auditLogsList').innerHTML = '<p class="text-muted">Error loading audit logs.</p>';
+            return;
+        }
+        let html = '<table class="admin-table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Resource</th><th>Status</th><th>Severity</th><th>IP</th></tr></thead><tbody>';
+        data.logs.forEach(l => {
+            const sevClass = l.severity === 'error' ? 'danger' : l.severity === 'warning' ? 'warning' : 'success';
+            html += `<tr>
+                <td>${new Date(l.timestamp).toLocaleString()}</td>
+                <td>${esc(l.username || '-')}</td>
+                <td><strong>${esc(l.action)}</strong></td>
+                <td>${esc(l.resource || '-')}</td>
+                <td>${esc(l.status)}</td>
+                <td><span class="reg-badge" style="background:var(--${sevClass}-light);color:var(--${sevClass});">${esc(l.severity)}</span></td>
+                <td>${esc(l.ip_address || '-')}</td>
+            </tr>`;
+            if (l.detail) {
+                html += `<tr class="detail-row"><td colspan="7"><small>${esc(l.detail)}</small></td></tr>`;
+            }
+        });
+        html += '</tbody></table>';
+        document.getElementById('auditLogsList').innerHTML = html;
+    } catch (e) {
+        document.getElementById('auditLogsList').innerHTML = '<p class="text-muted">Failed to load audit logs.</p>';
+    }
+}
+</script>
+{% endblock %}
